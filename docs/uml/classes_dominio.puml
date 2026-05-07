@@ -1,0 +1,38 @@
+@startuml
+hide methods
+
+class Cinema {
+  id: int
+  nome: string
+  capacidade: int
+  endereco: string
+  cidade: string
+  estado: string
+}
+
+class Filme {
+  id: int
+  titulo: string
+  duracaoMinutos: int
+  genero: string
+  classificacao: string
+}
+
+class Pessoa {
+  id: int
+  nome: string
+}
+
+class Sessao {
+  id: int
+  sala: string
+  dataHora: datetime
+  publico: int
+}
+
+Cinema "1" -- "0..*" Sessao
+Filme "1" -- "0..*" Sessao
+Filme "0..*" -- "0..*" Pessoa : elenco
+Filme "0..*" -- "1..*" Pessoa : direcao
+
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+start
+:Funcionario informa a sessao;
+:Sistema busca dados da sessao;
+:Funcionario informa publico presente;
+:Sistema valida capacidade do cinema;
+if (Publico valido?) then (sim)
+  :Sistema registra publico;
+  :Sistema exibe confirmacao;
+else (nao)
+  :Sistema informa erro;
+endif
+stop
+@enduml

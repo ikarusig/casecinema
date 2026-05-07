@@ -1,0 +1,14 @@
+@startuml
+start
+:Funcionario seleciona cinema;
+:Funcionario seleciona filme;
+:Funcionario informa sala, data e horario;
+:Sistema verifica duracao e intervalo;
+if (Horario disponivel?) then (sim)
+  :Sistema salva sessao;
+  :Sistema exibe confirmacao;
+else (nao)
+  :Sistema informa conflito;
+endif
+stop
+@enduml

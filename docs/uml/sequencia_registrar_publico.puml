@@ -1,0 +1,29 @@
+@startuml
+actor "Funcionario" as Funcionario
+participant "SessaoView" as View
+participant "SessaoController" as Controller
+participant "SessaoService" as Service
+participant "SessaoRepository" as SessaoRepo
+participant "CinemaRepository" as CinemaRepo
+database "SQLite" as DB
+
+Funcionario -> View : informa sessao e publico
+View -> Controller : registrar_publico(sessao_id, publico)
+Controller -> Service : registrar_publico(sessao_id, publico)
+Service -> SessaoRepo : buscar_por_id(sessao_id)
+SessaoRepo -> DB : SELECT sessoes
+DB --> SessaoRepo : dados da sessao
+SessaoRepo --> Service : sessao
+Service -> CinemaRepo : buscar_por_id(cinema_id)
+CinemaRepo -> DB : SELECT cinemas
+DB --> CinemaRepo : dados do cinema
+CinemaRepo --> Service : cinema
+Service -> Service : valida publico
+Service -> SessaoRepo : atualizar_publico(sessao_id, publico)
+SessaoRepo -> DB : UPDATE sessoes
+DB --> SessaoRepo : confirmacao
+SessaoRepo --> Service : sessao atualizada
+Service --> Controller : sessao atualizada
+Controller --> View : resultado
+View --> Funcionario : confirmacao
+@enduml
