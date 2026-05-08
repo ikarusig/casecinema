@@ -13,11 +13,15 @@ class SessaoService:
         self.cinema_repository = cinema_repository
 
     def registrar_publico(self, sessao_id: int, publico: int) -> Sessao:
+        if sessao_id <= 0:
+            raise ValueError("ID da sessao invalido.")
+
         sessao = self.sessao_repository.buscar_por_id(sessao_id)
         if sessao is None:
             raise ValueError("Sessao nao encontrada.")
 
-        cinema = self.cinema_repository.buscar_por_id(sessao.cinema_id)
+        cinema_id = sessao.cinema_id
+        cinema = self.cinema_repository.buscar_por_id(cinema_id)
         if cinema is None:
             raise ValueError("Cinema da sessao nao encontrado.")
 

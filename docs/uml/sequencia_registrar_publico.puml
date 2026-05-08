@@ -10,10 +10,12 @@ database "SQLite" as DB
 Funcionario -> View : informa sessao e publico
 View -> Controller : registrar_publico(sessao_id, publico)
 Controller -> Service : registrar_publico(sessao_id, publico)
+Service -> Service : valida dados inseridos
 Service -> SessaoRepo : buscar_por_id(sessao_id)
 SessaoRepo -> DB : SELECT sessoes
 DB --> SessaoRepo : dados da sessao
 SessaoRepo --> Service : sessao
+Service -> Service : extrai cinema_id da sessao
 Service -> CinemaRepo : buscar_por_id(cinema_id)
 CinemaRepo -> DB : SELECT cinemas
 DB --> CinemaRepo : dados do cinema
